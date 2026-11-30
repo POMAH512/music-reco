@@ -1,0 +1,367 @@
+# golden_queries.yaml
+# Calibration ground-truth query set for the music-recommendation engine.
+# 40 entries: mixed RU/EN (~half each).
+# Objective categories: genre, era, tempo, key, similar  (>=6 each).
+# Subjective categories: activity, mood  (no expect rules).
+#
+# Schema:
+#   - id:         unique id
+#     text:       query string (RU or EN)
+#     category:   activity|mood|genre|era|tempo|key|similar
+#     objective:  true|false
+#     top:        number of results to request
+#     expect:     (objective entries only)
+#       genre_in:   [..]   genre subgenre substring(s); "Sub" or "Parent---Sub"
+#       bpm_in:     [lo,hi] inclusive bpm window
+#       year_in:    [lo,hi] inclusive year window
+#       key_in:     [..]   key string(s), e.g. "A minor", or "major"/"minor"
+#       artist_in:  [..]   artist substring(s)
+#       similar_to: "<relpath substring>"  anchor for /similar (also excluded)
+
+# ---------------------------------------------------------------- genre (objective)
+- id: q01
+  text: "трэп"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["Trap", "Cloud Rap"]
+
+- id: q02
+  text: "trap music"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["Trap", "Cloud Rap"]
+
+- id: q03
+  text: "russian rap"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["Cloud Rap", "Trap", "Gangsta", "Grime"]
+
+- id: q04
+  text: "русский рэп"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["Cloud Rap", "Trap", "Gangsta", "Grime"]
+
+- id: q05
+  text: "house electronic music"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["House", "Electro House", "Progressive House", "Trance"]
+
+- id: q06
+  text: "classical music"
+  category: genre
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    genre_in: ["Classical", "Folk"]
+
+# ---------------------------------------------------------------- era (objective)
+- id: q07
+  text: "trap 2015-2020"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [2015, 2020]
+    genre_in: ["Trap", "Cloud Rap"]
+
+- id: q08
+  text: "трэп 2015-2020"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [2015, 2020]
+
+- id: q09
+  text: "2000s russian pop"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [2000, 2009]
+
+- id: q10
+  text: "российская поп-музыка 2000-х"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [2000, 2009]
+
+- id: q11
+  text: "2010s hip hop"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [2010, 2019]
+
+- id: q12
+  text: "музыка 90-х"
+  category: era
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    year_in: [1990, 1999]
+
+# ---------------------------------------------------------------- tempo (objective)
+- id: q13
+  text: "fast 170 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [155, 185]
+
+- id: q14
+  text: "быстрый бег 170 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [155, 185]
+
+- id: q15
+  text: "slow ballads ~70 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [60, 80]
+
+- id: q16
+  text: "медленные баллады ~70 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [60, 80]
+
+- id: q17
+  text: "workout 120 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [105, 135]
+
+- id: q18
+  text: "энергичный трек 128 bpm"
+  category: tempo
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    bpm_in: [115, 140]
+
+# ---------------------------------------------------------------- key (objective)
+- id: q19
+  text: "in A minor"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["A minor"]
+
+- id: q20
+  text: "songs in C major"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["C major"]
+
+- id: q21
+  text: "в ля миноре"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["A minor"]
+
+- id: q22
+  text: "мажорная весёлая музыка"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["major"]
+
+- id: q23
+  text: "minor key sad"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["minor"]
+
+- id: q24
+  text: "до мажор"
+  category: key
+  objective: true
+  scoring: false
+  top: 20
+  expect:
+    key_in: ["C major"]
+
+# ---------------------------------------------------------------- similar (objective)
+- id: q25
+  text: "похожее на Сергей Шнуров - Мобильник"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "Мобильник"
+
+- id: q26
+  text: "similar to $uicideboy$ - 1000 Blunts"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "1000 Blunts"
+
+- id: q27
+  text: "similar to 50 Cent - Wanksta"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "Wanksta"
+
+- id: q28
+  text: "похожее на $uicideboy$ - 1000 Blunts"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "1000 Blunts"
+
+- id: q29
+  text: "похожее на 50 Cent - Wanksta"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "Wanksta"
+
+- id: q30
+  text: "similar to Сергей Шнуров - Мобильник"
+  category: similar
+  objective: true
+  scoring: true
+  top: 20
+  expect:
+    similar_to: "Мобильник"
+
+# ---------------------------------------------------------------- activity (subjective)
+- id: q31
+  text: "running music"
+  category: activity
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q32
+  text: "музыка для бега"
+  category: activity
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q33
+  text: "workout gym playlist"
+  category: activity
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q34
+  text: "музыка для сна"
+  category: activity
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q35
+  text: "focus music for work"
+  category: activity
+  objective: false
+  scoring: true
+  top: 20
+
+# ---------------------------------------------------------------- mood (subjective)
+- id: q36
+  text: "sad songs"
+  category: mood
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q37
+  text: "грустная музыка"
+  category: mood
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q38
+  text: "calm relaxing music"
+  category: mood
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q39
+  text: "злая агрессивная музыка"
+  category: mood
+  objective: false
+  scoring: true
+  top: 20
+
+- id: q40
+  text: "happy upbeat music"
+  category: mood
+  objective: false
+  scoring: true
+  top: 20

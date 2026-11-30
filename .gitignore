@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+logs/
+tmp/
+.venv/
+/data/
+*.pt
+*.db
+.sudo_pw
