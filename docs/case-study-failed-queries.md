@@ -110,7 +110,7 @@ CLAP физически не выводит тональность из текс
   `Restart=on-failure`, `Nice=5`.
 - Команда: `/opt/music-reco/venv/bin/python /opt/music-reco/reco_api.py`.
 - Конфиг через env: `RECO_DB`, `RECO_CKPT`, `RECO_ARCHIVE_ROOT`, `RECO_HOST`, `RECO_PORT`,
-  `RECO_API_TOKEN`. Токен (если нужен) кладётся в `/etc/reco-api.env` — **не в git**.
+  `RECO_API_TOKEN`. Токен (если нужен) кладётся в `/etc/reco-api.env`.
 
 ## Доступ из сети (главный вопрос)
 - В юните явно задано `Environment=RECO_HOST=0.0.0.0` и `RECO_PORT=8090`, а в коде дефолт
