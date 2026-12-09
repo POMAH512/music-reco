@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tag_encoding_selftest.py — pure stdlib unit test for tag_encoding.repair_tag.
+"""tag_encoding_selftest.py - pure stdlib unit test for tag_encoding.repair_tag.
 
 Covers the two exact live mojibake examples (cp1251 bytes mis-decoded as
 Latin-1) plus the false-positive negatives that must never change:

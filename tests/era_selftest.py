@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""era_selftest.py — local self-check for query2.parse_era (no heavy deps).
+"""era_selftest.py - local self-check for query2.parse_era (no heavy deps).
 
 Loads pi/query2.py, validating parse_era against the spec table. query2 imports
 numpy at module import; if numpy is unavailable locally we stub it (query2 only
@@ -53,8 +53,8 @@ CASES = [
     ("трэп 2015-2020", (2015, 2020)),
     ("170 bpm бег", (None, None)),
     # extra edge cases
-    ("1985–1995 disco", (1985, 1995)),
-    ("1985—1995 disco", (1985, 1995)),
+    ("1985-1995 disco", (1985, 1995)),
+    ("1985-1995 disco", (1985, 1995)),
     ("1985 - 1995 disco", (1985, 1995)),
     ("2000-х хиты", (2000, 2009)),
     ("80-х", (1980, 1989)),

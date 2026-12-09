@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""anchor_selftest.py — local self-check for query2 anchor resolution.
+"""anchor_selftest.py - local self-check for query2 anchor resolution.
 
 Builds an in-memory SQLite mini-library and exercises normalize_text() and
 resolve_anchor(). query2 imports numpy at module import; if numpy is absent

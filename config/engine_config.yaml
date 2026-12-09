@@ -1,4 +1,4 @@
-# engine_config.yaml — calibration knobs for the music-things engine.
+# engine_config.yaml - calibration knobs for the music-things engine.
 # Read by query2.py (and reco_api.py via query2.CONFIG). Tuning needs no code
 # edits: change a value here, re-run the eval harness, promote if it helps.
 # Path override: env RECO_CONFIG, else this file next to query2.py.

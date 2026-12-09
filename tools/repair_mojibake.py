@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""repair_mojibake.py — one-time repair of cp1251-as-Latin-1 mojibake in reco.db.
+"""repair_mojibake.py - one-time repair of cp1251-as-Latin-1 mojibake in reco.db.
 
 Scans ``tracks.artist`` / ``tracks.title`` / ``tracks.album`` and applies the
 guarded ``repair_tag`` transform from ``tag_encoding.py`` (the same helper used

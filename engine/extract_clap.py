@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-extract_clap.py — walk music library, compute LAION CLAP music 512-d embeddings,
+extract_clap.py - walk music library, compute LAION CLAP music 512-d embeddings,
 store in SQLite (table clap_tracks).
 
 Uses music_audioset_epoch_15_esc_90.14.pt checkpoint (non-fusion, HTSAT-base).

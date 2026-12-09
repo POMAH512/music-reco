@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""translit_selftest.py — pure self-check for query2 cross-script matching.
+"""translit_selftest.py - pure self-check for query2 cross-script matching.
 
 Covers the transliteration helpers (translit_ru_to_lat / translit_lat_to_ru /
 translit_norm), the query-variant generator, and cross-script anchor resolution

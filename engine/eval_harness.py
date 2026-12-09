@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""eval_harness.py — calibration harness for the music-recommendation engine.
+"""eval_harness.py - calibration harness for the music-recommendation engine.
 
 Runs on the Raspberry Pi (Python 3.11 venv). Drives the running reco-api over
 HTTP, scores results against rule-based ground truth from golden_queries.yaml,

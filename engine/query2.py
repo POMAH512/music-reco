@@ -1,15 +1,15 @@
 #!/usr/bin/env python
 """
-query2.py — high-level query CLI over reco.db (tracks + clap_tracks).
+query2.py - high-level query CLI over reco.db (tracks + clap_tracks).
 
 Backward-compatible with query_reco.py (similar/text/info/filter copied verbatim)
 and adds:
 
-  hybrid     <substring>  — "similar to X, but ..." (cosine neighbors + feature filters)
-  playlist   "<query>"    — CLAP text-query playlist with diversity control, m3u8 out
-  bridge     <A> <B>      — embedding-interpolation chain from track A to track B
-  dupes                   — duplicate pairs (high cosine + normalized title match)
-  anomalies               — tracks far from their k-means cluster core / tag issues
+  hybrid     <substring>  - "similar to X, but ..." (cosine neighbors + feature filters)
+  playlist   "<query>"    - CLAP text-query playlist with diversity control, m3u8 out
+  bridge     <A> <B>      - embedding-interpolation chain from track A to track B
+  dupes                   - duplicate pairs (high cosine + normalized title match)
+  anomalies               - tracks far from their k-means cluster core / tag issues
 
 Similarity: cosine, numpy brute-force (fast enough for <100k tracks).
 
@@ -174,7 +174,7 @@ def phys_root(root):
     return root
 
 # --- copied from cleanup_live.py (do NOT import cleanup_live: it has import
-# --- side effects — connects to the DB and runs the whole quarantine pipeline).
+# --- side effects - connects to the DB and runs the whole quarantine pipeline).
 
 LIVE_RE = re.compile(
     r"\blive\s+(?:at|from|in|@)\b"
@@ -223,7 +223,7 @@ CYRILLIC_RE = re.compile(r"[а-яё]", re.I)
 
 # Genres treated as "Russian rap" by the playlist exclude heuristic (spec §2).
 # NB: subgenre names must match the DB's Discogs400 values exactly
-# (e.g. "Hip Hop---Gangsta", NOT "Gangsta Rap" — verified via PRAGMA probe).
+# (e.g. "Hip Hop---Gangsta", NOT "Gangsta Rap" - verified via PRAGMA probe).
 RUSSIAN_RAP_GENRES = (set(CONFIG["ru_rap_exclusion"]["subgenres"])
                       if CONFIG["ru_rap_exclusion"]["enabled"] else set())
 
@@ -298,7 +298,7 @@ def fetch_track(con, root, relpath):
     """Feature row from tracks for a clap_tracks (root, relpath) key.
 
     First tries exact (root, relpath); if that fails (root strings differ across
-    tables), falls back to relpath + library-substring match on root — the only
+    tables), falls back to relpath + library-substring match on root - the only
     reliable join per 02_DATA.md.
     """
     row = con.execute(
@@ -362,22 +362,22 @@ def track_row_from_index(exact, lib, root, relpath):
 # ---------------------------------------------------------------------------
 # Optional era / year filter (query2 spec: parse_era + year index + predicate)
 # ---------------------------------------------------------------------------
-# NOTE: year is deliberately NOT part of feat_cols() — select_playlist unpacks
+# NOTE: year is deliberately NOT part of feat_cols() - select_playlist unpacks
 # fixed 11-tuples, and adding a 12th column would break every consumer. The
 # year lives in a separate read-only index that mirrors build_track_index's
 # key normalization exactly.
 
-# 4-digit year ranges: 1985-1995, 1985–1995, 1985—1995, 1985 - 1995.
+# 4-digit year ranges: 1985-1995, 1985-1995, 1985-1995, 1985 - 1995.
 _ERA_RANGE_RE = re.compile(
-    r"(?<!\d)(19\d{2}|20\d{2})\s*[-–—]\s*(19\d{2}|20\d{2})(?!\d)")
+    r"(?<!\d)(19\d{2}|20\d{2})\s*[---]\s*(19\d{2}|20\d{2})(?!\d)")
 
 # 4-digit decade form: 1990-х, 2000-е (also -х годов).  lo = matched year.
 _ERA_YEAR_DECADE_RE = re.compile(
-    r"(?<!\d)((?:19|20)\d0)\s*[-–—]\s*(?:х|е)(?!\w)", re.I)
+    r"(?<!\d)((?:19|20)\d0)\s*[---]\s*(?:х|е)(?!\w)", re.I)
 
 # 2-digit decade form: 60-х/70-х/80-х/90-х (also -е). lo from decade_tens.
 _ERA_TENS_RE = re.compile(
-    r"(?<!\d)([5-9]0)\s*[-–—]\s*(?:х|е)(?!\w)", re.I)
+    r"(?<!\d)([5-9]0)\s*[---]\s*(?:х|е)(?!\w)", re.I)
 
 
 def _era_token_re(word):
@@ -882,7 +882,7 @@ def _resolve_anchor_form(raw, nq, index, artist_index, title_index,
 
     # 2) explicit "Artist - Song" (split on this form's RAW text: normalize_text
     #    strips dashes). A matching song title wins (it names a concrete track).
-    parts = re.split(r"\s+[-–—]\s+", raw, maxsplit=1)
+    parts = re.split(r"\s+[---]\s+", raw, maxsplit=1)
     if len(parts) == 2:
         left, right = normalize_text(parts[0]), normalize_text(parts[1])
         tn = _match_title(right, title_index, min_len)
@@ -1203,7 +1203,7 @@ def cmd_hybrid(con, args):
             continue
         if ex_artist and ex_artist in (artist or "").lower():
             continue
-        # --calmer interpretation note: spec §1 says "lufs ниже медианы X" —
+        # --calmer interpretation note: spec §1 says "lufs ниже медианы X" -
         # interpreted here as "below X's OWN loudness_lufs" (the track's own
         # value stands in for the median of its neighborhood).
         if args.calmer:
@@ -1389,14 +1389,14 @@ def select_playlist(con, keys, embs, q, *, minutes=None, max_per_artist=None,
                 anchor_skip.update(a_idxs)
 
     # Special case: excluding "русский рэп"/"russian rap" is a HEURISTIC
-    # (genre_top in {Cloud Rap, Trap, Gangsta, Grime} AND Cyrillic in artist) —
+    # (genre_top in {Cloud Rap, Trap, Gangsta, Grime} AND Cyrillic in artist) -
     # warn honestly, it WILL have false positives/negatives.
     ru_rap = False
     excludes = []
     for ex in (exclude_genre, exclude_artist):
         if not ex:
             continue
-        # NB: compare norm() vs norm() — NFKD decomposes й into и+U+0306,
+        # NB: compare norm() vs norm() - NFKD decomposes й into и+U+0306,
         # so a raw literal "русскийрэп" would NEVER match norm("русский рэп").
         if norm(ex) in (norm("русский рэп"), norm("russian rap")):
             ru_rap = True
@@ -1499,7 +1499,7 @@ def cmd_playlist(con, args):
         warn=lambda m: print(m, file=sys.stderr),
     )
     if notes.get("assumed_default_dur"):
-        print(f"NOTE: duration unavailable for some tracks — assuming "
+        print(f"NOTE: duration unavailable for some tracks - assuming "
               f"{DEFAULT_DURATION_S:.0f}s each.", file=sys.stderr)
     if not selected:
         print("nothing selected after filters", file=sys.stderr)
@@ -1516,11 +1516,11 @@ def cmd_playlist(con, args):
                 f.write(abs_mac_path(keys[i][0], keys[i][1]) + "\n")
         print(f"wrote {args.out} ({len(selected)} tracks, {total / 60.0:.1f} min)")
 
-    print(f"{'#':>3}  {'artist — title':<50}  {'genre':<14}  {'bpm':>6}  {'cos%':>6}  {'cum min':>8}")
+    print(f"{'#':>3}  {'artist - title':<50}  {'genre':<14}  {'bpm':>6}  {'cos%':>6}  {'cum min':>8}")
     cum = 0.0
     for n, (i, cos, row, dur) in enumerate(selected, 1):
         cum += dur
-        name = f"{row[2] or '?'} — {row[3] or os.path.basename(row[1])}"
+        name = f"{row[2] or '?'} - {row[3] or os.path.basename(row[1])}"
         print(f"{n:>3}  {name[:50]:<50}  {(row[7] or '?')[:14]:<14}  "
               f"{row[4] if row[4] is not None else '?':>6}  {cos * 100:>5.1f}%  {cum / 60.0:>8.1f}")
     return 0
@@ -1554,7 +1554,7 @@ def cmd_bridge(con, args):
         order = np.argsort(cos_e)[::-1]
         # Endpoints are always A and B; intermediate steps take the nearest
         # unused track that is NOT a near-duplicate (cos > 0.97) of anything
-        # already played — otherwise the bridge collapses onto several rips
+        # already played - otherwise the bridge collapses onto several rips
         # of the same song (YM single vs MusicCollection album rip).
         if step == 0:
             pick = ia
@@ -1596,7 +1596,7 @@ def cmd_dupes(con, args):
     n = len(keys)
     print(f"scanning {n} embeddings (chunked cosine, threshold={args.threshold})")
 
-    # Titles from tracks by (root, relpath) — via fetch_track (JOIN quirk safe);
+    # Titles from tracks by (root, relpath) - via fetch_track (JOIN quirk safe);
     # fall back to relpath stem when no tracks row exists.
     titles = []
     for root, relpath in keys:
@@ -1653,7 +1653,7 @@ def cmd_anomalies(con, args):
     centroids = km.cluster_centers_
 
     # One pass over the library for genres (JOIN-quirk-safe fetch_track),
-    # then per-cluster dominant genre via Counter — no per-cluster SQL scans.
+    # then per-cluster dominant genre via Counter - no per-cluster SQL scans.
     genres = []
     for root, relpath in keys:
         row = fetch_track(con, root, relpath)
@@ -1669,7 +1669,7 @@ def cmd_anomalies(con, args):
     cos_all = np.einsum("ij,ij->i", embs, cent_n[labels])
 
     # Tracks whose genre differs from the cluster dominant AND that sit far
-    # from the cluster centroid: hybrid candidates / possible tag issues —
+    # from the cluster centroid: hybrid candidates / possible tag issues -
     # NOT errors (e.g. Nirvana "Something In The Way" in an indie cluster).
     hits = []
     for i in range(n):
@@ -1687,7 +1687,7 @@ def cmd_anomalies(con, args):
         return 0
     shown = hits[: args.top]
     print(f"{len(hits)} tracks: genre differs from cluster dominant AND "
-          f"cosine-to-centroid < {args.min_cos} — hybrid candidates / possible tag issues:")
+          f"cosine-to-centroid < {args.min_cos} - hybrid candidates / possible tag issues:")
     print(f"{'track':<60}  {'its genre':<14}  {'cluster genre':<14}  {'cos':>6}")
     for i, g, dom, cos in shown:
         name = os.path.basename(keys[i][1])
